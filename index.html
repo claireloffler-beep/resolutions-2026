@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2026 Resolutions — Mars & Claire</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>2026 Resolutions</h1>
+    <p class="sub">Mars & Claire — checklists + progrès sur nos résolutions 2026</p>
+  </header>
+
+  <!-- "Password" gate (UI-only protection) -->
+  <section id="gate" class="card">
+    <h2>Entrez le code d'accès</h2>
+    <div class="row">
+      <input id="accessCode" type="password" placeholder="Access code" autocomplete="off" />
+      <button id="enterBtn">Entrez</button>
+    </div>
+	<!-- AJOUTER ICI -->
+	<div class="gate-words" aria-hidden="true">
+	  <span id="gateWord" class="gate-word"></span>
+	</div>
+    <p id="gateError" class="error hidden">Wrong code. Try again.</p>
+  </section>
+
+  <main id="app" class="hidden">
+    <!-- Progress comparison -->
+    <section class="grid2">
+      <div class="card">
+        <div class="titleRow">
+          <h2>Mars</h2>
+          <span id="marsPct" class="pct">0%</span>
+        </div>
+        <div class="bar">
+          <div id="marsBar" class="fill mars" style="width:0%"></div>
+        </div>
+        <p class="muted small"><span id="marsDone">0</span> / <span id="marsTotal">0</span> complété</p>
+      </div>
+
+      <div class="card">
+        <div class="titleRow">
+          <h2>Claire</h2>
+          <span id="clairePct" class="pct">0%</span>
+        </div>
+        <div class="bar">
+          <div id="claireBar" class="fill claire" style="width:0%"></div>
+        </div>
+        <p class="muted small"><span id="claireDone">0</span> / <span id="claireTotal">0</span> complété</p>
+      </div>
+    </section>
+
+    <!-- Checklists -->
+    <section class="grid2">
+      <div class="card">
+        <h3 class="sectionTitle marsTitle">Mars — Checklist</h3>
+        <div id="marsList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="sectionTitle claireTitle">Claire — Checklist</h3>
+        <div id="claireList" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="muted small">
+      Stored locally in your browser (localStorage).
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

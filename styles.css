@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
+
+:root{
+  --bg:#0b1020;
+  --card:#111a33;
+  --text:#eef2ff;
+  --muted:#a8b2d8;
+  --border:rgba(255,255,255,.10);
+
+  --mars1:#1E3A8A;
+  --mars2:#3B82F6;
+
+  --claire1:#BE185D;
+  --claire2:#F472B6;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(59,130,246,.18), transparent 55%),
+              radial-gradient(900px 500px at 80% 20%, rgba(244,114,182,.18), transparent 55%),
+              var(--bg);
+  color:var(--text);
+  padding:24px;
+}
+
+.header{
+  max-width:1100px;
+  margin:0 auto 16px auto;
+}
+h1{ margin:0 0 6px 0; font-size:28px; }
+.sub{ margin:0; color:var(--muted); }
+
+.footer{
+  max-width:1100px;
+  margin:20px auto 0 auto;
+}
+
+.card{
+  background: rgba(17,26,51,.88);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  max-width:1100px;
+  margin: 12px auto;
+  box-shadow: 0 18px 40px rgba(0,0,0,.25);
+  backdrop-filter: blur(10px);
+}
+
+.toolbar{
+  max-width:1100px;
+  margin: 12px auto;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:12px;
+  max-width:1100px;
+  margin: 0 auto;
+}
+@media (min-width: 860px){
+  .grid2{ grid-template-columns: 1fr 1fr; }
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.wrap{ flex-wrap:wrap; }
+
+input, select, button{
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+button{
+  cursor:pointer;
+  background: rgba(255,255,255,.10);
+}
+button:hover{ background: rgba(255,255,255,.16); }
+
+button.danger{
+  border-color: rgba(239,68,68,.45);
+  background: rgba(239,68,68,.12);
+}
+button.danger:hover{ background: rgba(239,68,68,.18); }
+
+.muted{ color: var(--muted); }
+.small{ font-size: 12px; }
+.hidden{ display:none; }
+.error{ color: #ff8aa0; margin-top:10px; }
+
+.pill{
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+}
+
+.titleRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.pct{
+  font-weight:700;
+  opacity:.95;
+}
+
+.bar{
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid var(--border);
+  overflow:hidden;
+}
+.fill{
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 250ms ease;
+}
+.fill.mars{
+  background: linear-gradient(90deg, var(--mars1), var(--mars2));
+}
+.fill.claire{
+  background: linear-gradient(90deg, var(--claire1), var(--claire2));
+}
+
+.sectionTitle{
+  margin: 0 0 12px 0;
+  font-size: 16px;
+}
+.marsTitle{ color: #93c5fd; }
+.claireTitle{ color: #fbcfe8; }
+
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.item{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+}
+
+.item input[type="checkbox"]{
+  margin-top:2px;
+  transform: scale(1.15);
+}
+
+.item .text{
+  flex:1;
+  line-height:1.25;
+}
+
+.lock{
+  font-size: 12px;
+  color: var(--muted);
+  opacity:.9;
+}
+body.unlocked {
+  background: 
+    linear-gradient(rgba(11,16,32,0.65), rgba(11,16,32,0.65)),
+    url("background.png") center / cover no-repeat fixed;
+}
+
+/* --- Gate words animation --- */
+.gate-words {
+  margin-top: 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;   /* ← aligné à gauche */
+  width: 100%;
+}
+
+.gate-word {
+  font-family: "Dancing Script", ui-sans-serif, system-ui;
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 700;
+
+  text-align: left;
+  display: inline-block;   /* 👈 important */
+  width: auto;             /* 👈 important */
+
+  /* 🎨 Bleu sur 2/3, rose sur dernier tiers */
+ background: linear-gradient(
+  90deg,
+  #60A5FA 0%,
+  #7FB3F8 45%,
+  #A78BFA 65%,
+  #F472B6 85%,
+  #F472B6 100%
+);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.gate-word.show{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.gate-word.hide{
+  opacity: 0;
+  transform: translateY(-6px) scale(1.02);
+  filter: blur(2px);
+}
